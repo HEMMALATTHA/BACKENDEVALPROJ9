@@ -1,0 +1,18 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header"><h4>{{ job.title }}</h4></div>
+  <div class="card-body">
+    <p class="text-muted">{{ job.location }} • Posted {{ job.created_at|date:"M d, Y" }}</p>
+    <p>{{ job.description|linebreaks }}</p>
+
+    {% if user.is_authenticated and user.profile.role == 'seeker' %}
+      <a href="{% url 'apply_job' job.pk %}" class="btn btn-success">Apply Now</a>
+    {% elif user.is_authenticated and user.profile.role == 'employer' and user.profile == job.employer %}
+      <a href="{% url 'applications_list' job.id %}" class="btn btn-secondary">View Applications</a>
+    {% else %}
+      <p><a href="{% url 'login' %}">Login</a> as job seeker to apply.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

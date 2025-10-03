@@ -1,0 +1,16 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h3>Employer Dashboard</h3>
+<a class="btn btn-success mb-3" href="{% url 'post_job' %}">Post New Job</a>
+{% for job in jobs %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <h5>{{ job.title }}</h5>
+      <p class="text-muted">{{ job.created_at|date:"M d, Y" }}</p>
+      <a href="{% url 'applications_list' job.id %}" class="btn btn-outline-primary">View Applications</a>
+    </div>
+  </div>
+{% empty %}
+  <p>You haven't posted any jobs yet.</p>
+{% endfor %}
+{% endblock %}

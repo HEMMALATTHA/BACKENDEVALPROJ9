@@ -1,0 +1,23 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Jobs</h3>
+  <form method="get" class="d-flex" action="{% url 'job_list' %}">
+    <input class="form-control me-2" type="search" name="q" placeholder="Search jobs" value="{{ request.GET.q }}">
+    <button class="btn btn-outline-primary">Search</button>
+  </form>
+</div>
+
+{% for job in jobs %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <h5>{{ job.title }}</h5>
+      <p class="text-muted">{{ job.location }} • {{ job.created_at|date:"M d, Y" }}</p>
+      <p>{{ job.description|truncatechars:150 }}</p>
+      <a href="{% url 'job_detail' job.pk %}" class="btn btn-primary">View</a>
+    </div>
+  </div>
+{% empty %}
+  <p>No jobs available.</p>
+{% endfor %}
+{% endblock %}
